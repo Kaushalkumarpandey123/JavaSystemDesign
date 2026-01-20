@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 public class AnnotationMain {
     public static void main(String[] args) throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+        System.out.println("Annotation main method started.");
         Reflections reflections = new Reflections("org.example");
         Set<Class<?>> typesAnnotatedWith = reflections.getTypesAnnotatedWith(Component.class);
         Set<String> classNames = typesAnnotatedWith.stream().map(AnnotationMain::getFullClassName).collect(Collectors.toSet());
