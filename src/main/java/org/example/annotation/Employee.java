@@ -6,4 +6,5 @@ public class Employee {
     private String email;
     @JsonIgnore
     private String password;
+    private Address address;
 }
