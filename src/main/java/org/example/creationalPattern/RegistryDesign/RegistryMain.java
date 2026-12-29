@@ -1,5 +1,9 @@
 package org.example.creationalPattern.RegistryDesign;
 
+/*
+    Registry is responsible for storing and retrieving registered objects or object creators using a key.
+*/
+
 public class RegistryMain {
 
     public static void main(String[] args) {
@@ -27,7 +31,6 @@ public class RegistryMain {
         smartEmployee1.setName("Archit");
         smartEmployee1.setAwards("Rising");
         System.out.println(smartEmployee1);
-
 
     }
 

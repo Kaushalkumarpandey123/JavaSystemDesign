@@ -1,6 +1,6 @@
 package org.example.creationalPattern.FactoryDesign;
 
-public class Employee{
+public abstract class Employee{
 
     private String name;
     private String email;
@@ -8,18 +8,14 @@ public class Employee{
     private String manager;
     private String department;
     private String companyName;
+    private final EmployeeType type;
 
-    public Employee(){
-
+    public Employee(EmployeeType type) {
+        this.type = type;
     }
 
-    public Employee(Employee employee){
-        this.name = employee.name;
-        this.email = employee.email;
-        this.address = employee.address;
-        this.manager = employee.manager;
-        this.department = employee.department;
-        this.companyName = employee.companyName;
+    public EmployeeType getType() {
+        return type;
     }
 
     public String getName() {
@@ -74,6 +70,7 @@ public class Employee{
     public String toString() {
         return "Employee{" +
                 "name='" + name + '\'' +
+                ", type='" + type + '\'' +
                 ", email='" + email + '\'' +
                 ", address='" + address + '\'' +
                 ", manager='" + manager + '\'' +

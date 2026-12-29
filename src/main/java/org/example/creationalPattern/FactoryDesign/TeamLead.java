@@ -1,16 +1,17 @@
 package org.example.creationalPattern.FactoryDesign;
 
-public class SmartEmployee extends Employee {
+public class TeamLead extends Employee {
 
     private String awards;
     private int price;
     private String designation;
 
-    public SmartEmployee() {
-
+    public TeamLead(EmployeeType type){
+        super(type);
     }
 
-    public SmartEmployee(Employee employee) {
+    public TeamLead(Employee employee) {
+        super(employee.getType());
         super.setName(employee.getName());
         super.setEmail(employee.getEmail());
         super.setDepartment(employee.getDepartment());
@@ -19,16 +20,17 @@ public class SmartEmployee extends Employee {
         super.setAddress(employee.getAddress());
     }
 
-    public SmartEmployee(SmartEmployee smartEmployee) {
-        this.awards = smartEmployee.getAwards();
-        this.price = smartEmployee.getPrice();
-        this.designation = smartEmployee.getDesignation();
-        super.setName(smartEmployee.getName());
-        super.setEmail(smartEmployee.getEmail());
-        super.setDepartment(smartEmployee.getDepartment());
-        super.setManager(smartEmployee.getManager());
-        super.setCompanyName(smartEmployee.getCompanyName());
-        super.setAddress(smartEmployee.getAddress());
+    public TeamLead(TeamLead teamLead) {
+        super(teamLead.getType());
+        this.awards = teamLead.getAwards();
+        this.price = teamLead.getPrice();
+        this.designation = teamLead.getDesignation();
+        super.setName(teamLead.getName());
+        super.setEmail(teamLead.getEmail());
+        super.setDepartment(teamLead.getDepartment());
+        super.setManager(teamLead.getManager());
+        super.setCompanyName(teamLead.getCompanyName());
+        super.setAddress(teamLead.getAddress());
     }
 
     public String getAwards() {
@@ -57,8 +59,9 @@ public class SmartEmployee extends Employee {
 
     @Override
     public String toString() {
-        return "SmartEmployee{" +
+        return "TeamLead{" +
                 "name='" + super.getName() + '\'' +
+                ", type='" + super.getType() + '\'' +
                 ", email='" + super.getEmail() + '\'' +
                 ", designation='" + designation + '\'' +
                 ", awards='" + awards + '\'' +

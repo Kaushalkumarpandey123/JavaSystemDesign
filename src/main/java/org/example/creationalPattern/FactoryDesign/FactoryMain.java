@@ -1,32 +1,25 @@
 package org.example.creationalPattern.FactoryDesign;
 
+/*
+    Factory is responsible for creating objects and deciding which concrete class
+    object should be instantiated based on the given input or requirement.
+*/
+
 public class FactoryMain {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
 
-        Employee employeeDummy = new Employee();
-        employeeDummy.setCompanyName("Newgen");
-        employeeDummy.setDepartment("Trade");
-        employeeDummy.setAddress("Noida B-19");
+        EmployeeFactory factory = new EmployeeFactory();
 
-        SmartEmployee smartEmpDummy = new SmartEmployee(employeeDummy);
-        smartEmpDummy.setDesignation("SSE");
-
-        Factory registory = Factory.getInstance();
-
-        registory.register(Employee.class, employeeDummy);
-        registory.register(SmartEmployee.class, smartEmpDummy);
-        System.out.println(registory.getObjMapper());
-
-        Employee employee1 = (Employee) registory.get(Employee.class);
+        Employee employee1 = factory.getEmployee(EmployeeType.NORMAL);
         employee1.setName("Kaushal");
         employee1.setEmail("kaushal.pandey@newgensoft.com");
         System.out.println(employee1);
 
-        SmartEmployee smartEmployee1 = (SmartEmployee) registory.get(SmartEmployee.class);
-        smartEmployee1.setName("Archit");
-        smartEmployee1.setAwards("Rising");
-        System.out.println(smartEmployee1);
+        TeamLead teamLead1 = (TeamLead) factory.getEmployee(EmployeeType.TEAM_LEADER);
+        teamLead1.setName("Archit");
+        teamLead1.setAwards("Rising");
+        System.out.println(teamLead1);
 
 
     }
